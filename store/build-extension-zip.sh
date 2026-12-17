@@ -12,6 +12,7 @@ rm -f "$OUT_ZIP" "$OUT_DIR"/pornhub-vk-auth-*.zip
   cd "$ROOT"
   zip -r "$OUT_ZIP" \
     manifest.json \
+    _locales \
     content/adBlock.js \
     img/icon-16.png \
     img/icon-48.png \

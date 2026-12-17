@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "PH VK Auth"
+  },
+  "extensionDescription": {
+    "message": "Убирает окна входа и рекламные блоки на pornhub.com. Только локально в странице — без сбора данных и удалённого кода."
+  }
+}
