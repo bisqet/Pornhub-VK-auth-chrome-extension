@@ -30,7 +30,26 @@ To update after pulling new commits: open **Extensions** → click **Reload** on
 
 ## Chrome Web Store
 
-Build from this folder and upload via the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). Ensure `manifest_version` is **3** and icons `16` / `48` / `128` are present under `img/`.
+Listing copy, privacy policy, submission notes, and **neutral** promo screenshots live under [`store/`](store/). Host [`docs/privacy-policy.html`](docs/privacy-policy.html) with GitHub Pages for the policy URL in the dashboard.
+
+### Package ZIP (no npm)
+
+```bash
+chmod +x store/build-extension-zip.sh   # once
+./store/build-extension-zip.sh
+```
+
+Output: `store/build/pornhub-vk-auth-2.0.0.zip` (contains only `manifest.json`, `content/adBlock.js`, and `img/icon-*.png`).
+
+### Regenerate store graphics (optional)
+
+Requires Python 3 with Pillow (`pip install pillow`):
+
+```bash
+python3 scripts/generate-store-assets.py
+```
+
+Upload via the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 
 ## Author
 
