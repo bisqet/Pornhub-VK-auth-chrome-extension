@@ -1,0 +1,11 @@
+{
+  "name": "ph-vk-auth-chrome-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/generate-store-assets.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.68"
+  }
+}
