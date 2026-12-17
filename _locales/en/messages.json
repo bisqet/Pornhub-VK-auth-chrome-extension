@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "PH VK Auth"
+  },
+  "extensionDescription": {
+    "message": "Removes login overlays and ad placeholders on pornhub.com. Local DOM only—no data collection, analytics, or remote code."
+  }
+}

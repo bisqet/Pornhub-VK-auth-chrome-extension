@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "PH VK Auth",
-  "version": "2.0.0",
-  "description": "Removes login overlays and ad placeholders on pornhub.com. Local DOM only—no data collection, analytics, or remote code.",
+  "name": "__MSG_extensionName__",
+  "version": "2.0.1",
+  "default_locale": "en",
+  "description": "__MSG_extensionDescription__",
   "author": "David Lukava",
   "icons": {
     "16": "img/icon-16.png",
