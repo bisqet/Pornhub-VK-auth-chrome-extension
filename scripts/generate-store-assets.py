@@ -44,8 +44,8 @@ def promo_tile():
     draw.rectangle([0, h - 72, w, h], fill=(24, 28, 38))
     title = font(22, bold=True)
     sub = font(14)
-    draw.text((20, h - 62), "Page cleaner extension", fill=(240, 242, 245), font=title)
-    draw.text((20, h - 34), "Login prompts & clutter • MV3", fill=(180, 188, 200), font=sub)
+    draw.text((20, h - 62), "PH VK Auth", fill=(240, 242, 245), font=title)
+    draw.text((20, h - 34), "pornhub.com • login overlays & clutter • MV3", fill=(180, 188, 200), font=sub)
     img.save(STORE / "promo-tile-440x280.png")
 
 
@@ -59,7 +59,7 @@ def screenshot_extensions_card():
     draw.rounded_rectangle(card, radius=12, fill=(248, 249, 250), outline=(218, 220, 224))
     icon = Image.open(ICON_SRC).convert("RGBA").resize((64, 64), Image.Resampling.LANCZOS)
     img.paste(icon, (140, 210), icon)
-    draw.text((220, 215), "Pornhub VK Login Remover & Cleaner", fill=(32, 33, 36), font=font(26, bold=True))
+    draw.text((220, 215), "PH VK Auth", fill=(32, 33, 36), font=font(26, bold=True))
     draw.text((220, 255), "Manifest V3 • Runs only on pornhub.com", fill=(95, 99, 104), font=font(18))
     draw.text((220, 290), "Removes recurring login overlays and ad placeholders locally in the page.", fill=(95, 99, 104), font=font(16))
     draw.text((120, 400), "Screenshot mockup (no live site content)", fill=(128, 134, 139), font=font(14))
@@ -72,7 +72,7 @@ def screenshot_listing_mock():
     draw = ImageDraw.Draw(img)
     icon = Image.open(ICON_SRC).convert("RGBA").resize((128, 128), Image.Resampling.LANCZOS)
     img.paste(icon, (w // 2 - 64, 120), icon)
-    draw.text((w // 2, 280), "Site-specific page cleaner", fill=(240, 242, 245), font=font(36, bold=True), anchor="ma")
+    draw.text((w // 2, 280), "PH VK Auth", fill=(240, 242, 245), font=font(36, bold=True), anchor="ma")
     lines = [
         "• Removes login / verification overlays as DOM nodes appear",
         "• Hides common ad placeholder regions on supported pages",

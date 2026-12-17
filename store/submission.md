@@ -1,7 +1,9 @@
 # Chrome Web Store submission checklist
 
 Package version: **2.0.0** (Manifest V3)  
-Build ZIP: `store/build/pornhub-vk-auth-2.0.0.zip` (runtime files only)
+Build ZIP: `store/build/ph-vk-auth-2.0.0.zip` (runtime files only)
+
+**Extension name (manifest & store):** PH VK Auth
 
 ## Single purpose
 
@@ -67,7 +69,7 @@ Avoid category labels that imply circumventing legal age checks in jurisdictions
 | **Sexually explicit content policy (listing assets)** | Screenshots/promo cannot contain pornographic imagery. | All assets are locally generated mockups under `store/assets/`; no live site captures. |
 | **Mature / adult rating** | Extension relates to an adult site. | Mark mature; neutral listing text; privacy policy states adult audience. |
 | **Circumventing access / age verification** | Removing `#age-verification-*` overlays may be read as bypassing age or regional gates (including VK-related flows in RU). | Listings describe “login / verification **UI overlays**” removed locally; do **not** claim legal age verification is satisfied. Consider noting users must comply with local law. Avoid “bypass age check” in English store copy. |
-| **Trademark (Pornhub / PH)** | Name/description may trigger brand review. | Provide alternate name in `listing.en.md`; ensure icon is original/alternate artwork if challenged. |
+| **Trademark / site reference** | Listing uses **PH VK Auth**; description names `pornhub.com` for clarity. | Icon is project artwork; avoid full trademark in the store **name** field. |
 | **Site-specific ad blocking** | Competes with site monetization; sometimes flagged as policy edge case. | Scope is narrow (specific DOM nodes on one host); no `declarativeNetRequest` / network filtering. |
 | **Minimum permissions** | Broad `*://*/*` patterns draw scrutiny. | Host access is **only** via content script matches for `*.pornhub.com`. |
 | **Deceptive behavior** | Hidden functionality. | Open-source repo; single visible content script; no obfuscation. |
@@ -84,7 +86,7 @@ Avoid category labels that imply circumventing legal age checks in jurisdictions
 - [ ] `store/assets/screenshot-01-extensions-1280x800.png`
 - [ ] `store/assets/screenshot-02-listing-1280x800.png`
 - [ ] `store/assets/screenshot-03-page-mock-1280x800.png`
-- [ ] Upload `store/build/pornhub-vk-auth-2.0.0.zip`
+- [ ] Upload `store/build/ph-vk-auth-2.0.0.zip`
 
 ## Pre-upload smoke test
 

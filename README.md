@@ -1,6 +1,6 @@
 # Pornhub-VK-auth-chrome-extension
 
-Chrome extension that removes Pornhub’s VK (VKontakte) age-verification overlay for Russian visitors and strips common on-page ad containers. **Manifest V3** (v2.0.0).
+**PH VK Auth** — Chrome extension (Manifest V3, v2.0.0) that removes login/verification overlays and ad placeholders on **pornhub.com** via a local content script only.
 
 ## How it works
 
@@ -39,7 +39,7 @@ chmod +x store/build-extension-zip.sh   # once
 ./store/build-extension-zip.sh
 ```
 
-Output: `store/build/pornhub-vk-auth-2.0.0.zip` (contains only `manifest.json`, `content/adBlock.js`, and `img/icon-*.png`).
+Output: `store/build/ph-vk-auth-2.0.0.zip` (contains only `manifest.json`, `content/adBlock.js`, and `img/icon-*.png`).
 
 ### Regenerate store graphics (optional)
 

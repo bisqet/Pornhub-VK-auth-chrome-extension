@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "PornHub обход авторизации ВК",
+  "name": "PH VK Auth",
   "version": "2.0.0",
-  "description": "Позволяет посещать PornHub без авторизации ВК. Работает при входе в инкогнито. Убирает рекламу",
+  "description": "Removes login overlays and ad placeholders on pornhub.com. Local DOM only—no data collection, analytics, or remote code.",
   "author": "David Lukava",
   "icons": {
     "16": "img/icon-16.png",

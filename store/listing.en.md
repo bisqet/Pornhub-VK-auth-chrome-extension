@@ -4,19 +4,17 @@ Use these fields in the Developer Dashboard. Wording is intentionally neutral fo
 
 ## Extension name (≤ 75 characters)
 
-**Pornhub Login Prompt Remover & Page Cleaner** (45 characters)
-
-Alternate if rejected for trademark: **PH Site Login Remover & Page Cleaner** (41 characters)
+**PH VK Auth** (10 characters)
 
 ## Short description (≤ 132 characters)
 
 **Removes login overlays and ad placeholders on pornhub.com. Local DOM only—no data collection, analytics, or remote code.**
 
-(119 characters)
+(119 characters — matches `manifest.json` `description`)
 
 ## Full description
 
-This extension improves readability on **pornhub.com** by removing recurring **login / verification overlays** and **on-page ad placeholder regions** as they appear in the document.
+**PH VK Auth** improves readability on **pornhub.com** by removing recurring **login / verification overlays** and **on-page ad placeholder regions** as they appear in the document.
 
 **What it does**
 

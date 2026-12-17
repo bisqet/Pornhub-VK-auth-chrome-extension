@@ -1,6 +1,6 @@
 # Privacy policy
 
-**Extension:** Pornhub Login Prompt Remover & Page Cleaner (Manifest V3)  
+**Extension:** PH VK Auth (Manifest V3)  
 **Last updated:** 2026-12-17  
 **Contact:** Open an issue in the project repository or contact the author via the homepage link in the manifest.
 
