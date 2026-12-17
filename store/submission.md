@@ -1,7 +1,9 @@
 # Chrome Web Store submission checklist
 
-Package version: **2.0.0** (Manifest V3)  
-Build ZIP: `store/build/ph-vk-auth-2.0.0.zip` (runtime files only)
+Package version: **2.0.1** (Manifest V3)  
+Build ZIP: `store/build/ph-vk-auth-2.0.1.zip` (runtime files only)
+
+**Store listing languages:** English (default, `default_locale`: `en`) and Russian (`_locales/ru`). The Chrome Web Store dashboard can offer per-language name, summary, and description when the package includes `_locales`.
 
 **Extension name (manifest & store):** PH VK Auth
 
@@ -86,7 +88,7 @@ Avoid category labels that imply circumventing legal age checks in jurisdictions
 - [ ] `store/assets/screenshot-01-extensions-1280x800.png`
 - [ ] `store/assets/screenshot-02-listing-1280x800.png`
 - [ ] `store/assets/screenshot-03-page-mock-1280x800.png`
-- [ ] Upload `store/build/ph-vk-auth-2.0.0.zip`
+- [ ] Upload `store/build/ph-vk-auth-2.0.1.zip`
 
 ## Pre-upload smoke test
 
