@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PH VK Auth — Manifest V3 Chrome extension that removes VK login overlays and ad placeholders on pornhub.com. Local only, zero data collection."
+    />
+    <title>PH VK Auth — Chrome extension</title>
+    <link rel="icon" href="icon-48.png" type="image/png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --text: #1a1d21;
+        --muted: #5c6570;
+        --border: #e2e6eb;
+        --accent: #1a73e8;
+        --accent-hover: #1558b0;
+        --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121416;
+          --surface: #1c1f23;
+          --text: #e8eaed;
+          --muted: #9aa0a6;
+          --border: #2d3238;
+          --accent: #8ab4f8;
+          --accent-hover: #aecbfa;
+          --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+      a {
+        color: var(--accent);
+      }
+      a:hover {
+        color: var(--accent-hover);
+      }
+      .wrap {
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 3rem;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+      }
+      .brand img {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+      }
+      .brand strong {
+        font-size: 1.15rem;
+      }
+      .brand span {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: normal;
+      }
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .lang-switch button {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        padding: 0.4rem 0.75rem;
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .lang-switch button[aria-pressed="true"] {
+        background: var(--accent);
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .lang-switch button[aria-pressed="true"] {
+          color: #121416;
+        }
+      }
+      .hero {
+        text-align: center;
+        padding: 1.5rem 0 2rem;
+      }
+      .hero h1 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        margin: 0 0 0.75rem;
+        line-height: 1.25;
+      }
+      .hero .lede {
+        font-size: 1.05rem;
+        color: var(--muted);
+        max-width: 36rem;
+        margin: 0 auto 1.5rem;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+      .badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+        align-items: center;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.65rem 1.25rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        color: #fff;
+      }
+      .btn-secondary {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--text);
+      }
+      .btn-secondary:hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        display: grid;
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+      @media (min-width: 640px) {
+        .grid.cols-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .grid.cols-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem;
+        box-shadow: var(--card-shadow);
+      }
+      .card h2 {
+        font-size: 1rem;
+        margin: 0 0 0.5rem;
+      }
+      .card p,
+      .card ul {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .card ul {
+        padding-left: 1.15rem;
+      }
+      .card li + li {
+        margin-top: 0.35rem;
+      }
+      section.block {
+        margin: 2.5rem 0;
+      }
+      section.block > h2 {
+        font-size: 1.2rem;
+        margin: 0 0 1rem;
+      }
+      ol.steps {
+        margin: 0;
+        padding-left: 1.25rem;
+        color: var(--muted);
+      }
+      ol.steps li {
+        margin-bottom: 0.5rem;
+      }
+      ol.steps code {
+        font-size: 0.9em;
+      }
+      .note {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        background: var(--surface);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+      footer {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        margin-bottom: 1rem;
+      }
+      footer nav a {
+        text-decoration: none;
+      }
+      footer nav a:hover {
+        text-decoration: underline;
+      }
+      /* JS: show one language */
+      html.js [data-lang] {
+        display: none;
+      }
+      html.js[data-lang="en"] [data-lang="en"],
+      html.js[data-lang="ru"] [data-lang="ru"] {
+        display: block;
+      }
+      html.js [data-lang="en"].inline,
+      html.js [data-lang="ru"].inline {
+        display: inline;
+      }
+      html.js header .brand [data-lang] {
+        display: none;
+      }
+      html.js[data-lang="en"] header .brand [data-lang="en"],
+      html.js[data-lang="ru"] header .brand [data-lang="ru"] {
+        display: block;
+      }
+      html.js .lang-switch {
+        display: inline-flex;
+      }
+      /* No-JS: show both languages with labels */
+      html.no-js .lang-switch {
+        display: none;
+      }
+      html.no-js [data-lang]::before {
+        display: block;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+      html.no-js [data-lang="en"]::before {
+        content: "English";
+      }
+      html.no-js [data-lang="ru"]::before {
+        content: "Русский";
+      }
+      html.no-js .hero [data-lang="en"],
+      html.no-js .hero [data-lang="ru"] {
+        margin-bottom: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="./">
+          <img src="icon-128.png" width="48" height="48" alt="PH VK Auth" />
+          <div>
+            <strong>PH VK Auth</strong>
+            <span data-lang="en">v2.0.1 · Manifest V3</span>
+            <span data-lang="ru">v2.0.1 · Manifest V3</span>
+          </div>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btn-en" aria-pressed="false" data-set-lang="en">EN</button>
+          <button type="button" id="btn-ru" aria-pressed="false" data-set-lang="ru">RU</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="hero">
+          <div data-lang="en">
+            <h1>Removes login walls and ad blocks on pornhub.com</h1>
+            <p class="lede">
+              A lightweight Chrome extension that runs <strong>100% locally</strong> on
+              <code>*.pornhub.com</code> pages—no data collection, no analytics, no remote code.
+            </p>
+          </div>
+          <div data-lang="ru">
+            <h1>Убирает окна входа VK и рекламные блоки на pornhub.com</h1>
+            <p class="lede">
+              Лёгкое расширение Chrome, которое работает <strong>полностью локально</strong> только на страницах
+              <code>*.pornhub.com</code> — без сбора данных, аналитики и удалённого кода.
+            </p>
+          </div>
+
+          <div class="badges">
+            <span class="badge">Manifest V3</span>
+            <span class="badge" data-lang="en">Local DOM only</span>
+            <span class="badge" data-lang="ru">Только локальный DOM</span>
+            <span class="badge" data-lang="en">Open source</span>
+            <span class="badge" data-lang="ru">Открытый исходный код</span>
+            <span class="badge" data-lang="en">Zero telemetry</span>
+            <span class="badge" data-lang="ru">Без телеметрии</span>
+          </div>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases/download/v2.0.1/ph-vk-auth-2.0.1.zip"
+              data-lang="en"
+              >Download v2.0.1 (ZIP)</a
+            >
+            <a
+              class="btn btn-primary"
+              href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases/download/v2.0.1/ph-vk-auth-2.0.1.zip"
+              data-lang="ru"
+              >Скачать v2.0.1 (ZIP)</a
+            >
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases/latest"
+              data-lang="en"
+              >Latest release</a
+            >
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases/latest"
+              data-lang="ru"
+              >Последний релиз</a
+            >
+          </div>
+        </div>
+
+        <div class="grid cols-3">
+          <article class="card">
+            <h2 data-lang="en">What it does</h2>
+            <h2 data-lang="ru">Что делает</h2>
+            <p data-lang="en">
+              At <code>document_start</code>, a content script watches the DOM and removes VK login / verification
+              overlays and on-page ad placeholders as they appear.
+            </p>
+            <p data-lang="ru">
+              Content script при <code>document_start</code> следит за DOM и убирает окна входа / проверки VK и
+              рекламные контейнеры по мере появления.
+            </p>
+          </article>
+          <article class="card">
+            <h2 data-lang="en">Privacy</h2>
+            <h2 data-lang="ru">Конфиденциальность</h2>
+            <p data-lang="en">
+              No personal data collected, stored, or transmitted. No third-party SDKs. See the
+              <a href="./privacy-policy.html">privacy policy</a>.
+            </p>
+            <p data-lang="ru">
+              Персональные данные не собираются и не передаются. Без сторонних SDK. См.
+              <a href="./privacy-policy.html">политику конфиденциальности</a>.
+            </p>
+          </article>
+          <article class="card">
+            <h2 data-lang="en">Architecture</h2>
+            <h2 data-lang="ru">Архитектура</h2>
+            <p data-lang="en">
+              Single content script on <code>*://*.pornhub.com/*</code> only. No background service worker, no network
+              blocking.
+            </p>
+            <p data-lang="ru">
+              Один content script только на <code>*://*.pornhub.com/*</code>. Без фонового service worker и сетевой
+              блокировки.
+            </p>
+          </article>
+        </div>
+
+        <section class="block">
+          <h2 data-lang="en">Install (manual from GitHub)</h2>
+          <h2 data-lang="ru">Установка (вручную с GitHub)</h2>
+          <div class="note" data-lang="en">
+            This extension is <strong>not</strong> distributed on the Chrome Web Store (store policy on adult sites).
+            Install from a release ZIP or load the unpacked folder from this repository.
+          </div>
+          <div class="note" data-lang="ru">
+            Расширение <strong>не</strong> публикуется в Chrome Web Store (политика магазина в отношении сайтов для
+            взрослых). Установите из ZIP релиза или загрузите распакованную папку из репозитория.
+          </div>
+          <ol class="steps" data-lang="en">
+            <li>
+              Download <code>ph-vk-auth-2.0.1.zip</code> from
+              <a href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases">Releases</a> and extract it
+              to a folder.
+            </li>
+            <li>Open Chrome (or Chromium) and go to <code>chrome://extensions</code>.</li>
+            <li>Enable <strong>Developer mode</strong> (top right).</li>
+            <li>Click <strong>Load unpacked</strong> and select the extracted folder (must contain <code>manifest.json</code>).</li>
+            <li>Visit <code>https://www.pornhub.com/</code> — the extension runs only on <code>*.pornhub.com</code>.</li>
+          </ol>
+          <ol class="steps" data-lang="ru">
+            <li>
+              Скачайте <code>ph-vk-auth-2.0.1.zip</code> на странице
+              <a href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases">релизов</a> и распакуйте.
+            </li>
+            <li>Откройте Chrome (или Chromium) → <code>chrome://extensions</code>.</li>
+            <li>Включите <strong>Режим разработчика</strong> (справа вверху).</li>
+            <li>Нажмите <strong>Загрузить распакованное</strong> и укажите папку с <code>manifest.json</code>.</li>
+            <li>Откройте <code>https://www.pornhub.com/</code> — расширение работает только на <code>*.pornhub.com</code>.</li>
+          </ol>
+        </section>
+
+        <section class="block">
+          <h2 data-lang="en">Links</h2>
+          <h2 data-lang="ru">Ссылки</h2>
+          <div class="grid cols-2">
+            <a class="card" href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension" style="text-decoration: none; color: inherit">
+              <h2 data-lang="en">GitHub repository</h2>
+              <h2 data-lang="ru">Репозиторий GitHub</h2>
+              <p>bisqet/Pornhub-VK-auth-chrome-extension</p>
+            </a>
+            <a class="card" href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases" style="text-decoration: none; color: inherit">
+              <h2 data-lang="en">Releases</h2>
+              <h2 data-lang="ru">Релизы</h2>
+              <p data-lang="en">Version history and ZIP downloads</p>
+              <p data-lang="ru">История версий и ZIP-архивы</p>
+            </a>
+            <a class="card" href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/issues" style="text-decoration: none; color: inherit">
+              <h2 data-lang="en">Support &amp; issues</h2>
+              <h2 data-lang="ru">Поддержка и issues</h2>
+              <p data-lang="en">Bug reports and questions</p>
+              <p data-lang="ru">Сообщения об ошибках и вопросы</p>
+            </a>
+            <a class="card" href="./privacy-policy.html" style="text-decoration: none; color: inherit">
+              <h2 data-lang="en">Privacy policy</h2>
+              <h2 data-lang="ru">Политика конфиденциальности</h2>
+              <p data-lang="en">How we handle (no) data</p>
+              <p data-lang="ru">Как мы (не) обрабатываем данные</p>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <nav>
+          <a href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension">GitHub</a>
+          <a href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/releases">Releases</a>
+          <a href="https://github.com/bisqet/Pornhub-VK-auth-chrome-extension/issues">Issues</a>
+          <a href="./privacy-policy.html" data-lang="en">Privacy</a>
+          <a href="./privacy-policy.html" data-lang="ru">Конфиденциальность</a>
+        </nav>
+        <p data-lang="en">
+          PH VK Auth v2.0.1 · Open source · Author:
+          <a href="https://vk.com/ge_tt">David Lukava</a>
+        </p>
+        <p data-lang="ru">
+          PH VK Auth v2.0.1 · Открытый исходный код · Автор:
+          <a href="https://vk.com/ge_tt">David Lukava</a>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.remove("no-js");
+        root.classList.add("js");
+
+        function preferredLang() {
+          var nav = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+          return nav.indexOf("ru") === 0 ? "ru" : "en";
+        }
+
+        function setLang(lang) {
+          root.setAttribute("data-lang", lang);
+          root.lang = lang;
+          document.getElementById("btn-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          document.getElementById("btn-ru").setAttribute("aria-pressed", lang === "ru" ? "true" : "false");
+          try {
+            localStorage.setItem("ph-vk-auth-lang", lang);
+          } catch (e) {}
+        }
+
+        var stored;
+        try {
+          stored = localStorage.getItem("ph-vk-auth-lang");
+        } catch (e) {}
+        setLang(stored === "ru" || stored === "en" ? stored : preferredLang());
+
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setLang(btn.getAttribute("data-set-lang"));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
