@@ -43,10 +43,10 @@ Output: `store/build/ph-vk-auth-2.0.1.zip` (contains `manifest.json`, `_locales/
 
 ### Regenerate store graphics (optional)
 
-Requires Python 3 with Pillow (`pip install pillow`):
+Requires Node.js and `npm install` (dev dependency `@napi-rs/canvas`):
 
 ```bash
-python3 scripts/generate-store-assets.py
+npm run assets
 ```
 
 Upload via the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).

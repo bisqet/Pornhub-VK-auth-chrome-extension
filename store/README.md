@@ -9,4 +9,4 @@
 | [`build-extension-zip.sh`](build-extension-zip.sh) | Creates upload ZIP at `build/ph-vk-auth-<version>.zip` |
 | [`assets/`](assets/) | Store icon, promo tile, screenshots (neutral mockups) |
 
-Generate or refresh graphics: `python3 ../scripts/generate-store-assets.py` (requires Pillow).
+Generate or refresh graphics: `npm run assets` from the repo root (requires Node.js; run `npm install` once).
